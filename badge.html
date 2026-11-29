@@ -11,48 +11,52 @@ body{margin:0;background:transparent;font-family:'Russo One','Segoe UI',sans-ser
   background:rgba(10,10,12,.88);
   transition:max-width .6s cubic-bezier(.65,0,.35,1);
 }
-#badge.open{max-width:420px}
+#badge.open{max-width:460px}
 #bar{width:6px;align-self:stretch;flex:none;position:relative}
 #bar .layer{position:absolute;top:0;left:0;right:0;bottom:0;opacity:0}
-#icon{width:64px;height:64px;flex:none;display:grid;place-items:center}
-#tile{
+#icon{flex:none;display:flex;align-items:center;gap:6px;padding:0 11px}
+.tile{
   width:42px;height:42px;border-radius:9px;
   display:grid;place-items:center;
 }
-#tile img{width:26px;height:26px}
+.tile img{width:26px;height:26px}
 #name{
-  white-space:nowrap; text-transform:uppercase;
-  font-weight:normal; font-size:28px; letter-spacing:1px; color:#fff;
+  white-space:nowrap; text-transform:uppercase; color:#fff;
   padding-right:26px; margin-left:-4px;
   opacity:0; transition:opacity .25s;
 }
+#label{font-size:13px;letter-spacing:1.5px;opacity:.75;line-height:1;margin-bottom:4px}
+#nick{font-size:28px;letter-spacing:1px;line-height:1}
 #badge.open #name{opacity:1; transition-delay:.35s}
 
 @keyframes pulse{
   0%,100%{transform:scale(1)}
   50%{transform:scale(1.08)}
 }
-#badge.open #tile{animation:pulse 1.4s ease-in-out infinite}
+#badge.open .tile{animation:pulse 1.4s ease-in-out infinite}
 </style></head>
 <body>
 <div id="badge">
   <div id="bar"><div class="layer"></div><div class="layer"></div></div>
-  <div id="icon"><div id="tile"><img id="logo"></div></div>
-  <div id="name"></div>
+  <div id="icon"></div>
+  <div id="name"><div id="label"></div><div id="nick"></div></div>
 </div>
 <script>
+const KICK   = {src:'kick.svg',      tile:'#53FC18', filter:'brightness(0)'};
+const TWITCH = {src:'twitch.svg',    tile:'#9146FF', filter:'brightness(0) invert(1)'};
+const INSTA  = {src:'instagram.svg', tile:'linear-gradient(45deg,#feda75,#fa7e1e,#d62976,#962fbf,#4f5bd5)', filter:'brightness(0) invert(1)'};
+
 const items = [
-  {logo:'kick.svg', text:'/keddisonn', bar:'#53FC18', tile:'#53FC18', filter:'brightness(0)'},
-  {logo:'twitch.svg', text:'/keddisonn', bar:'#9146FF', tile:'#9146FF', filter:'brightness(0) invert(1)'},
-  {logo:'instagram.svg', text:'/keddisonn', bar:'linear-gradient(180deg,#feda75,#fa7e1e,#d62976,#962fbf,#4f5bd5)', tile:'linear-gradient(45deg,#feda75,#fa7e1e,#d62976,#962fbf,#4f5bd5)', filter:'brightness(0) invert(1)'}
+  {logos:[KICK, TWITCH], label:'Pełny obraz na', text:'/keddisonn', bar:'linear-gradient(180deg,#53FC18,#9146FF)'},
+  {logos:[INSTA], label:'', text:'/keddisonn', bar:'linear-gradient(180deg,#feda75,#fa7e1e,#d62976,#962fbf,#4f5bd5)'}
 ];
 // Cały cykl = OPEN_MS + CLOSED_MS + FADE_MS = 20000 ms (20 s)
 const OPEN_MS = 18400, CLOSED_MS = 700, FADE_MS = 900;
 let i = 0, cur = 0;
 const badgeEl = document.getElementById('badge');
-const logoEl = document.getElementById('logo');
-const nameEl = document.getElementById('name');
-const tileEl = document.getElementById('tile');
+const iconEl = document.getElementById('icon');
+const labelEl = document.getElementById('label');
+const nickEl = document.getElementById('nick');
 const layers = document.querySelectorAll('#bar .layer');
 
 function setBar(bg, instant){
@@ -70,10 +74,20 @@ function setBar(bg, instant){
 
 function apply(instant){
   const it = items[i];
-  logoEl.src = it.logo;
-  logoEl.style.filter = it.filter;
-  tileEl.style.background = it.tile;
-  nameEl.textContent = it.text;
+  iconEl.innerHTML = '';
+  it.logos.forEach(l => {
+    const t = document.createElement('div');
+    t.className = 'tile';
+    t.style.background = l.tile;
+    const im = document.createElement('img');
+    im.src = l.src;
+    im.style.filter = l.filter;
+    t.appendChild(im);
+    iconEl.appendChild(t);
+  });
+  labelEl.textContent = it.label;
+  labelEl.style.display = it.label ? 'block' : 'none';
+  nickEl.textContent = it.text;
   setBar(it.bar, instant);
 }
 
