@@ -73,3 +73,25 @@ function apply(instant){
   logoEl.src = it.logo;
   logoEl.style.filter = it.filter;
   tileEl.style.background = it.tile;
+  nameEl.textContent = it.text;
+  setBar(it.bar, instant);
+}
+
+function open(){
+  badgeEl.classList.add('open');
+  setTimeout(close, OPEN_MS);
+}
+function close(){
+  badgeEl.classList.remove('open');
+  setTimeout(next, CLOSED_MS);
+}
+function next(){
+  i = (i + 1) % items.length;
+  apply(false);
+  setTimeout(open, FADE_MS);
+}
+
+apply(true);
+setTimeout(open, 300);
+</script>
+</body></html>
