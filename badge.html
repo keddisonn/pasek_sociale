@@ -42,12 +42,11 @@ body{margin:0;background:transparent;font-family:'Russo One','Segoe UI',sans-ser
   <div id="name"><div id="label"></div><div id="nick"></div></div>
 </div>
 <script>
-const KICK   = {src:'kick.svg',      tile:'#53FC18', filter:'brightness(0)'};
-const TWITCH = {src:'twitch.svg',    tile:'#9146FF', filter:'brightness(0) invert(1)'};
-const INSTA  = {src:'instagram.svg', tile:'linear-gradient(45deg,#feda75,#fa7e1e,#d62976,#962fbf,#4f5bd5)', filter:'brightness(0) invert(1)'};
+const KICK  = {src:'kick.svg',      tile:'#53FC18', filter:'brightness(0)'};
+const INSTA = {src:'instagram.svg', tile:'linear-gradient(45deg,#feda75,#fa7e1e,#d62976,#962fbf,#4f5bd5)', filter:'brightness(0) invert(1)'};
 
 const items = [
-  {logos:[KICK, TWITCH], label:'Pełny obraz na', text:'/keddisonn', bar:'linear-gradient(180deg,#53FC18,#9146FF)'},
+  {logos:[KICK], label:'Pełny obraz na', text:'/keddisonn', bar:'#53FC18'},
   {logos:[INSTA], label:'', text:'/keddisonn', bar:'linear-gradient(180deg,#feda75,#fa7e1e,#d62976,#962fbf,#4f5bd5)'}
 ];
 // Cały cykl = OPEN_MS + CLOSED_MS + FADE_MS = 20000 ms (20 s)
