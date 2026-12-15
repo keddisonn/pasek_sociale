@@ -1,115 +1,45 @@
-<!doctype html>
-<html lang="pl">
-<head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Kick stream overlay badge</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@700;800;900&display=swap" rel="stylesheet">
-  <style>
-    :root {
-      --kick: #53fc18;
-      --ink: #071006;
-      --white: #fff;
-    }
+<!DOCTYPE html>
+<html><head><meta charset="utf-8">
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@800&display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:transparent;font-family:'Montserrat','Segoe UI',sans-serif}
+#badge{
+  position:absolute; left:30px; bottom:30px;
+  display:flex; align-items:center; gap:16px;
+  color:#fff;
+}
+#text{
+  animation:float 4.2s ease-in-out infinite;
+  text-shadow:0 2px 6px rgba(0,0,0,.65);
+}
+#nick{font-size:64px;font-weight:800;line-height:1;letter-spacing:-1px}
+#sub{
+  display:flex; align-items:baseline; gap:8px;
+  margin-top:6px; line-height:1; font-weight:800;
+}
+#sub .s1{font-size:22px;opacity:.92}
+#sub .s2{font-size:40px;color:#7bd44a;letter-spacing:-.5px}
+#tile{
+  width:84px;height:84px;border-radius:18px;
+  background:#53FC18;
+  display:grid;place-items:center;
+  box-shadow:0 4px 12px rgba(0,0,0,.4);
+  animation:float 4.2s ease-in-out infinite;
+  animation-delay:-.5s;
+}
+#tile img{width:52px;height:52px;filter:brightness(0)}
 
-    * { box-sizing: border-box; }
-    html, body { width: 100%; height: 100%; margin: 0; overflow: hidden; }
-    body {
-      background: transparent;
-      font-family: "Montserrat", "Segoe UI", Arial, sans-serif;
-      color: var(--white);
-    }
-
-    /* Zostawione w bezpiecznej strefie dla większości layoutów streamowych. */
-    #badge {
-      position: absolute;
-      left: 36px;
-      bottom: 36px;
-      display: flex;
-      align-items: center;
-      gap: 16px;
-      animation: badge-in 650ms cubic-bezier(.16, 1, .3, 1) both,
-                 breathe 5s ease-in-out 700ms infinite;
-      will-change: transform;
-    }
-
-    .mark {
-      width: 76px;
-      height: 76px;
-      flex: 0 0 76px;
-      display: grid;
-      place-items: center;
-      border: 2px solid rgba(255,255,255,.82);
-      border-radius: 20px;
-      background: var(--kick);
-      color: var(--ink);
-      box-shadow: 0 8px 18px rgba(0, 0, 0, .42);
-      font-size: 45px;
-      font-weight: 900;
-      line-height: 1;
-      letter-spacing: -7px;
-      padding-right: 7px;
-    }
-
-    .copy { min-width: 0; }
-    .nick {
-      margin: 0;
-      font-size: clamp(42px, 4vw, 64px);
-      font-weight: 900;
-      line-height: .96;
-      letter-spacing: -2.5px;
-      text-wrap: nowrap;
-    }
-
-    .channel {
-      display: inline-flex;
-      align-items: center;
-      gap: 9px;
-      margin-top: 10px;
-      padding: 6px 11px 6px 12px;
-      border: 1px solid rgba(255,255,255,.24);
-      border-radius: 999px;
-      background: rgba(5, 13, 4, .72);
-      /* Stałe półprzezroczyste tło jest płynniejsze niż blur w OBS. */
-      font-size: 16px;
-      font-weight: 800;
-      line-height: 1.15;
-      white-space: nowrap;
-    }
-    .channel-label { color: rgba(255,255,255,.9); }
-    .channel-name { color: var(--kick); font-weight: 900; }
-    .status-dot {
-      width: 7px;
-      height: 7px;
-      border-radius: 50%;
-      background: var(--kick);
-      box-shadow: 0 0 10px rgba(83,252,24,.9);
-    }
-
-    @keyframes badge-in {
-      from { opacity: 0; transform: translateX(-22px); }
-      to { opacity: 1; transform: translateX(0); }
-    }
-    @keyframes breathe {
-      0%, 100% { transform: translateY(0); }
-      50% { transform: translateY(-3px); }
-    }
-    @media (prefers-reduced-motion: reduce) { #badge { animation: none; } }
-  </style>
-</head>
+@keyframes float{
+  0%,100%{transform:translateY(0) rotate(-1deg)}
+  50%{transform:translateY(-8px) rotate(1deg)}
+}
+</style></head>
 <body>
-  <aside id="badge" aria-label="keddisonn — pełny obraz gry na Kick">
-    <div class="mark" aria-hidden="true">K</div>
-    <div class="copy">
-      <h1 class="nick">keddisonn</h1>
-      <div class="channel">
-        <span class="status-dot" aria-hidden="true"></span>
-        <span class="channel-label">pełny obraz gry na</span>
-        <span class="channel-name">Kick</span>
-      </div>
-    </div>
-  </aside>
-</body>
-</html>
+<div id="badge">
+  <div id="text">
+    <div id="nick">keddisonn</div>
+    <div id="sub"><span class="s1">pełny obraz gry na</span><span class="s2">Kick</span></div>
+  </div>
+  <div id="tile"><img src="kick.svg"></div>
+</div>
+</body></html>
