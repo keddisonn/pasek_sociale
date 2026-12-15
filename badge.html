@@ -12,22 +12,29 @@ body{margin:0;background:transparent;font-family:'Montserrat','Segoe UI',sans-se
   animation:float 4.2s ease-in-out infinite;
   text-shadow:0 2px 6px rgba(0,0,0,.65);
 }
-#nick{font-size:64px;font-weight:800;line-height:1;letter-spacing:-1px}
+/* Komunikat jest pierwszy, a nick pozostaje głównym elementem. */
 #sub{
   display:flex; align-items:baseline; gap:8px;
-  margin-top:6px; line-height:1; font-weight:800;
+  margin-bottom:6px; line-height:1; font-weight:800;
 }
 #sub .s1{font-size:22px;opacity:.92}
-#sub .s2{font-size:40px;color:#7bd44a;letter-spacing:-.5px}
+#sub .s2{font-size:24px;color:#7bd44a;letter-spacing:-.5px}
+#nick{font-size:64px;font-weight:800;line-height:1;letter-spacing:-1px}
+/* Delikatne odcięcie liter od jasnego tła gry. */
+#nick,#sub{
+  -webkit-text-stroke:1px rgba(0,0,0,.52);
+  paint-order:stroke fill;
+}
+/* Wysokość kafelka odpowiada całemu dwuwierszowemu blokowi tekstu. */
 #tile{
-  width:84px;height:84px;border-radius:18px;
+  width:96px;height:96px;border-radius:20px;
   background:#53FC18;
   display:grid;place-items:center;
   box-shadow:0 4px 12px rgba(0,0,0,.4);
   animation:float 4.2s ease-in-out infinite;
   animation-delay:-.5s;
 }
-#tile img{width:52px;height:52px;filter:brightness(0)}
+#tile img{width:59px;height:59px;filter:brightness(0)}
 
 @keyframes float{
   0%,100%{transform:translateY(0) rotate(-1deg)}
@@ -36,10 +43,10 @@ body{margin:0;background:transparent;font-family:'Montserrat','Segoe UI',sans-se
 </style></head>
 <body>
 <div id="badge">
+  <div id="tile"><img src="kick.svg" alt="Kick"></div>
   <div id="text">
+    <div id="sub"><span class="s1">pełny obraz na</span><span class="s2">KICK</span></div>
     <div id="nick">keddisonn</div>
-    <div id="sub"><span class="s1">pełny obraz gry na</span><span class="s2">Kick</span></div>
   </div>
-  <div id="tile"><img src="kick.svg"></div>
 </div>
 </body></html>
